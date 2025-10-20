@@ -403,38 +403,6 @@ def TypedListType(*args, **kwargs):
           tmp = v
           passed = True
           break
-        try:
-          if hasattr(i, "_pybind_generated_by"):
-            attr = getattr(i, "_pybind_generated_by")
-            if attr == "RestrictedClassType":
-              tmp = i(v)
-              passed = True
-              break
-            elif attr == "ReferencePathType":
-              tmp = i(v)
-              passed = True
-              break
-            elif attr == "RestrictedPrecisionDecimal":
-              tmp = i(v)
-              passed = True
-              break
-          elif i == six.text_type and isinstance(v, six.string_types + (six.text_type,)):
-            tmp = six.text_type(v)
-            passed = True
-            break
-          elif i not in six.string_types + (six.text_type,):
-            # for anything other than string we try
-            # and cast. Using things for string or
-            # unicode gives us strange results because we get
-            # class name represetnations
-            tmp = i(v)
-            passed = True
-            break
-        except Exception:
-          # we catch all exceptions because we duck-type as
-          # much as possible and some types - e.g., decimal do
-          # not use builtins.
-          pass
         count += 1
       if not passed:
         raise ValueError("Cannot add %s to TypedList (accepts only %s)" %
