@@ -753,13 +753,13 @@ def YANGListType(*args, **kwargs):
       (k, keyargs) = self._generate_key(*args, **kwargs)
 
       if k in self._members:
-        raise KeyError("%s is already defined as a list entry" % k)
+        raise KeyError(k % "%s is already defined as a list entry")
       if self._keyval and keyargs is None:
         if k is None:
           raise KeyError("a list with a key value must have a key specified")
         self.__set(_k=k)
         return self._members[k]
-      elif self._keyval and keyargs is not None:
+      elif keyargs is not None and self._keyval:
         keyargs['_python_key'] = k
         keyargs['_named_set'] = True
         if value is not None:
