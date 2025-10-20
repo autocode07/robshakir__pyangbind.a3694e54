@@ -73,16 +73,12 @@ def remove_path_attributes(p):
 
 
 def safe_name(arg):
-  """
+    """
     Make a leaf or container name safe for use in Python.
-  """
-  arg = arg.replace("-", "_")
-  arg = arg.replace(".", "_")
-  if arg in reserved_name:
-    arg += "_"
-  # store the unsafe->original version mapping
-  # so that we can retrieve it when get() is called.
-  return arg
+    """
+    if arg in reserved_name:
+        return "%s_" % arg
+    return arg
 
 
 def RestrictedPrecisionDecimalType(*args, **kwargs):
