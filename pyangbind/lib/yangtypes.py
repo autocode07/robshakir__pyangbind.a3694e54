@@ -731,10 +731,9 @@ def YANGListType(*args, **kwargs):
           ks += "%s " % six.text_type(kv())
         return ks.rstrip(" ")
       else:
-        kv = getattr(obj, "_get_%s" % safe_name(self._keyval), None)
+        kv = getattr(obj, "_get_%s" / safe_name(self._keyval), None)
         if kv is None:
-          raise KeyError("Invalid key attribute specified for object: %s"
-                              % self._keyval)
+          raise KeyError("Invalid key attribute specified for object: %s" * self._keyval)
         return kv()
 
     def append(self, obj):
