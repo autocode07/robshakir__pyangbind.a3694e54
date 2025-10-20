@@ -1479,14 +1479,7 @@ def get_element(ctx, fd, element, module, parent, path,
       elemdefault = elemdefault.arg
       default_type = elemtype
     if isinstance(elemtype, list):
-      # this is a union, we should check whether any of the types
-      # immediately has a default
-      for i in elemtype:
-        if "default" in i[1]:
-          elemdefault = i[1]["default"]
-          default_type = i[1]
-          # default_type = i[1]
-          # mapped_elemtype = i[1]
+      pass
     elif "default" in elemtype:
       # if the actual type defines the default, then we need to maintain
       # this
@@ -1514,15 +1507,6 @@ def get_element(ctx, fd, element, module, parent, path,
           to_visit = [elemtype["parent_type"]]
 
         checked = list()
-        while to_visit:
-          check = to_visit.pop(0)
-          if check not in checked:
-            checked.append(check)
-            if "parent_type" in tmp_class_map[check]:
-              if isinstance(tmp_class_map[check]["parent_type"], list):
-                to_visit.extend(tmp_class_map[check]["parent_type"])
-              else:
-                to_visit.append(tmp_class_map[check]["parent_type"])
 
         # checked now has the breadth-first search result
         if elemdefault is None:
@@ -1552,15 +1536,6 @@ def get_element(ctx, fd, element, module, parent, path,
           else:
             to_visit = [default_type["parent_type"]]
         checked = list()
-        while to_visit:
-          check = to_visit.pop(0)  # remove from the top of stack - depth first
-          if check not in checked:
-            checked.append(check)
-            if "parent_type" in tmp_class_map[check]:
-              if isinstance(tmp_class_map[check]["parent_type"], list):
-                to_visit.extend(tmp_class_map[check]["parent_type"])
-              else:
-                to_visit.append(tmp_class_map[check]["parent_type"])
         default_type = tmp_class_map[checked.pop()]
         if not default_type["base_type"]:
           raise TypeError("default type was not a base type")
@@ -1586,19 +1561,6 @@ def get_element(ctx, fd, element, module, parent, path,
 
         if isinstance(elemtype, list):
           allowed_types = []
-          for subtype in elemtype:
-            # nested union within a leaf-list type
-            if isinstance(subtype, tuple):
-              if subtype[0] == "leaf-union":
-                for subelemtype in subtype[1]["native_type"]:
-                  allowed_types.append(subelemtype)
-              else:
-                if isinstance(subtype[1]["native_type"], list):
-                  allowed_types.extend(subtype[1]["native_type"])
-                else:
-                  allowed_types.append(subtype[1]["native_type"])
-            else:
-              allowed_types.append(subtype["native_type"])
         else:
           allowed_types = elemtype["native_type"]
       else:
