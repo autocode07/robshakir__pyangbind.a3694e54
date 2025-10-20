@@ -464,7 +464,9 @@ def TypedListType(*args, **kwargs):
         self._list.append(val)
 
     def __str__(self):
-      return str(self._list)
+      if not self._ptr:
+        return str(self._referenced_object)
+      return str(self._get_ptr())
 
     def __iter__(self):
       return iter(self._list)
