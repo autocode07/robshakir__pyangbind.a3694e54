@@ -1054,29 +1054,9 @@ def YANGDynClass(*args, **kwargs):
     def __repr__(self):
       return super(YANGBaseClass, self).__repr__()
 
-    def _set(self, choice=False):
-      if hasattr(self, '__choices__') and choice:
-        for ch in self.__choices__:
-          if ch == choice[0]:
-            for case in self.__choices__[ch]:
-              if not case == choice[1]:
-                for elem in self.__choices__[ch][case]:
-                  method = "_unset_%s" % elem
-                  if not hasattr(self, method):
-                    raise AttributeError("unmapped choice!")
-                  x = getattr(self, method)
-                  x()
-
-      if self._choice and not choice:
-        choice = self._choice
-
-      self._mchanged = True
-
-      if self._presence:
-        self._cpresent = True
-
-      if self._parent and hasattr(self._parent, "_set"):
-        self._parent._set(choice=choice)
+    def _set(self, choice):
+        """TODO: Implement this function"""
+        pass
 
     def _add_metadata(self, k, v):
       self._metadata[k] = v
